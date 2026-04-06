@@ -1,0 +1,23 @@
+# configs/main_config.yaml
+
+# Databricks-specific environment settings
+DATABRICKS:
+  catalog: "main"
+  schema: "default"
+  # The root Volume path for raw data
+  raw_volume: "/Volumes/main/default/amfs_telemarketing_new_acquisition/01_raw"
+
+# ID Standardization Map
+# Standardizes all inconsistent ID names to a single 'cifno' column
+ID_MAPPING:
+  cusno: "cifno"
+  cifno_15: "cifno"
+  CIFNO: "cifno"
+  cifno_01: "cifno"
+  "cifno pengirim": "cifno"
+  "Cifno": "cifno"
+
+# Parameters for specific data sources if needed
+SOURCE_PARAMS:
+  bm_sep: "|"
+  amfs_sep: ","

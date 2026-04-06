@@ -1,0 +1,109 @@
+# configs/clean_config.yaml
+cleaning_steps:
+  - raw_data_filename_pattern: "axa_avr_{snapshot}.txt"
+    target_table: "axa_avr"
+    data_source: "BM"
+    cleaning_type: "standard"
+    separator: "|"
+
+  - raw_data_filename_pattern: "cifsumm_{snapshot}.txt"
+    target_table: "cifsumm"
+    data_source: "BM"
+    cleaning_type: "balance"
+    separator: "|"
+
+  - raw_data_filename_pattern: "phsumm_{snapshot}.txt"
+    target_table: "phsumm"
+    data_source: "BM"
+    cleaning_type: "balance"
+    separator: "|"
+
+  - raw_data_filename_pattern: "cif_acct_mapping_{snapshot}.txt"
+    target_table: "cif_acct_mapping"
+    data_source: "BM"
+    cleaning_type: "standard"
+    separator: "|"
+
+  - raw_data_filename_pattern: "cc_type_cnt_{snapshot}.txt"
+    target_table: "cc_type_cnt"
+    data_source: "BM"
+    cleaning_type: "standard"
+    separator: "|"
+
+  - raw_data_filename_pattern: "axa_cust_demo_{snapshot}.txt"
+    target_table: "cust_demo"
+    data_source: "BM"
+    cleaning_type: "custdemo"
+    separator: "|"
+
+  - raw_data_filename_pattern: "dc_type_cnt_{snapshot}.txt"
+    target_table: "dc_type_cnt"
+    data_source: "BM"
+    cleaning_type: "standard"
+    separator: "|"
+
+  - raw_data_filename_pattern: "axa_cust_cd_{snapshot}.txt"
+    target_table: "cust_cd"
+    data_source: "BM"
+    cleaning_type: "standard"
+    separator: "|"
+
+  - raw_data_filename_pattern: "debitcard_trx_edc_cif_{snapshot}.txt"
+    target_table: "trx_edc"
+    data_source: "BM"
+    cleaning_type: "trxdebit_edc"
+    separator: "|"
+
+  - raw_data_filename_pattern: "axa_tran_net_{snapshot}.txt"
+    target_table: "tran_net"
+    data_source: "BM"
+    cleaning_type: "trxnet"
+    separator: "|"
+
+  - raw_data_filename_pattern: "trx_outflow_{snapshot}.txt"
+    target_table: "trx_outflow"
+    data_source: "BM"
+    cleaning_type: "standard"
+    separator: "|"
+
+  - raw_data_filename_pattern: "trx_outflow_payment_purchase_{snapshot}.txt"
+    target_table: "trx_outflow_purchase"
+    data_source: "BM"
+    cleaning_type: "standard"
+    separator: "|"
+
+  - raw_data_filename_pattern: axa_tran_allper_cd_{snapshot}.txt
+    target_table: axa_tran_allper_cd
+    data_source: BM
+    cleaning_type: standard
+    separator: "|"
+
+  - raw_data_filename_pattern: axa_tran_allper_db_{snapshot}.txt
+    target_table: axa_tran_allper_db
+    data_source: BM
+    cleaning_type: standard
+    separator: "|"
+
+  - raw_data_filename_pattern: cust_zipcode_mapping_{snapshot}.txt
+    target_table: cust_zipcode_mapping
+    data_source: BM
+    cleaning_type: standard
+    separator: "|"
+
+  - raw_data_filename_pattern: "ALL_STATUS_{snapshot}.csv"
+    target_table: "all_status"
+    data_source: "AMFS"
+    cleaning_type: "standard"
+    separator: ","
+
+  - raw_data_filename_pattern: "call_tracking_savings_{snapshot}.csv"
+    target_table: "call_tracking"
+    data_source: "AMFS"
+    cleaning_type: "standard"
+    separator: ","
+
+  - raw_data_filename_pattern: "TSO_{snapshot}.txt"
+    target_table: "tso"
+    data_source: "AMFS"
+    cleaning_type: "standard"
+    separator: "\t"

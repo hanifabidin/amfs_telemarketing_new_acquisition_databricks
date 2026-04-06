@@ -1,0 +1,75 @@
+# configs/feature_config.yaml
+# Mapping Silver tables to Unity Catalog Feature Store tables
+
+feature_tables:
+  # --- Bank Mandiri (BM) Features ---
+  - source_table: "silver_axa_avr"
+    feature_table_name: "ft_axa_avr"
+    primary_keys: ["cifno"]
+    description: "Transaction averages and statistical summaries"
+
+  - source_table: "silver_cifsumm"
+    feature_table_name: "ft_cifsumm"
+    primary_keys: ["cifno"]
+    description: "CIF balance summaries"
+
+  - source_table: "silver_phsumm"
+    feature_table_name: "ft_phsumm"
+    primary_keys: ["cifno"]
+    description: "Policy holder summaries, loans, and savings account features"
+
+  - source_table: "silver_cust_demo"
+    feature_table_name: "ft_cust_demo"
+    primary_keys: ["cifno"]
+    description: "Customer demographic features"
+
+  - source_table: "silver_cc_type_cnt"
+    feature_table_name: "ft_cc_type"
+    primary_keys: ["cifno"]
+    description: "Credit card type counts and ownership features"
+
+  - source_table: "silver_dc_type_cnt"
+    feature_table_name: "ft_dc_type"
+    primary_keys: ["cifno"]
+    description: "Debit card type counts and ownership features"
+
+  - source_table: "silver_trx_edc"
+    feature_table_name: "ft_trx_edc"
+    primary_keys: ["cifno"]
+    description: "Debit card EDC transaction features"
+
+  - source_table: "silver_tran_net"
+    feature_table_name: "ft_tran_net"
+    primary_keys: ["cifno"]
+    description: "Transaction network features including lags"
+
+  - source_table: "silver_trx_outflow"
+    feature_table_name: "ft_trx_outflow"
+    primary_keys: ["cifno"]
+    description: "General transaction outflow and lag features"
+
+  - source_table: "silver_trx_outflow_purchase"
+    feature_table_name: "ft_trx_outflow_purchase"
+    primary_keys: ["cifno"]
+    description: "Specific payment and purchase outflow features"
+
+  - source_table: "silver_cust_zipcode"
+    feature_table_name: "ft_cust_zipcode"
+    primary_keys: ["cifno"]
+    description: "Customer geographic and zipcode mapping features"
+
+  # --- AXA Mandiri (AMFS) Features ---
+  - source_table: "silver_tso"
+    feature_table_name: "ft_tso"
+    primary_keys: ["cifno"]
+    description: "Telemarketing Sales Outbound (TSO) contact features"
+
+  - source_table: "silver_all_status"
+    feature_table_name: "ft_all_status"
+    primary_keys: ["cifno"]
+    description: "Consolidated policy and contact status features"
+
+  - source_table: "silver_call_tracking"
+    feature_table_name: "ft_call_tracking"
+    primary_keys: ["cifno"]
+    description: "Savings account call tracking features"
