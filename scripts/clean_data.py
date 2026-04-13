@@ -27,6 +27,7 @@ def get_spark_session():
         from databricks.connect import DatabricksSession
         return DatabricksSession.builder.getOrCreate()
     except ImportError:
+        from pyspark.sql import SparkSession
         return SparkSession.builder.getOrCreate()
 
 def run_pipeline():
@@ -36,6 +37,7 @@ def run_pipeline():
     args = parser.parse_args()
     snapshot = args.snapshot
 
+    # Load configs
     with open(CONFIG_PATH, 'r') as f:
         main_cfg = yaml.safe_load(f)
     with open(CLEAN_CONFIG_PATH, 'r') as f:
@@ -50,10 +52,13 @@ def run_pipeline():
     )
 
     for step in clean_cfg['cleaning_steps']:
+        # 1. Define File Patterns and Paths
         source_dir = step['data_source']
         raw_pattern = step['raw_data_filename_pattern'].format(snapshot=snapshot)
-        input_path = f"{main_cfg['DATABRICKS']['raw_volume']}/data_from_{source_dir}/{snapshot}/{raw_pattern}"
+        raw_volume = main_cfg['DATABRICKS']['raw_volume']
+        input_path = f"{raw_volume}/data_from_{source_dir}/{snapshot}/{raw_pattern}"
         
+        # 2. Check if file exists
         try:
             from pyspark.dbutils import DBUtils
             dbutils = DBUtils(spark)
@@ -64,17 +69,22 @@ def run_pipeline():
 
         logging.info(f"Processing: {raw_pattern}")
         
-        # Determine separator from config or fallback to extension-based logic
+        # 3. Determine separator
         if 'separator' in step:
             sep = step['separator']
         else:
             sep = "|" if raw_pattern.endswith('.txt') else ","
             
+        # 4. Read Raw Data (All strings)
         df = spark.read.option("header", "true").option("sep", sep).csv(input_path)
         
-        # Standardize handles ID mapping and sanitizes column names
-        df = cleaner.standardize_columns(df)
+        # 5. STEP ONE: Base Cleanup & Name/ID Standardization
+        # We clean artifacts (trim, nulls) and map IDs to 'cifno' while they are strings.
+        df = cleaner.apply_base_cleaning(df)
+        df = cleaner.standardize_names_and_ids(df)
         
+        # 6. STEP TWO: Apply Specialized Business Cleaning
+        # These methods now find 'cifno' correctly because of step 5.
         c_type = step['cleaning_type']
         if c_type == 'custdemo':
             df_cleaned = cleaner.clean_custdemo(df)
@@ -85,8 +95,18 @@ def run_pipeline():
         else:
             df_cleaned = cleaner.clean_standard(df)
 
+        # 7. STEP THREE: Final Hardening (Numeric Cast)
+        # This is the last step to ensure no string functions revert the types.
+        should_harden = step.get('auto_harden', True)
+        if should_harden:
+            df_final = cleaner.harden_types(df_cleaned)
+        else:
+            df_final = df_cleaned
+
+        # 8. Save to Silver
         target_table_name = step['target_table']
-        cleaner.save_to_silver(df_cleaned, target_table_name, snapshot)
+        logging.info(f"Successfully cleaned {target_table_name}. Saving to Silver...")
+        cleaner.save_to_silver(df_final, target_table_name, snapshot)
 
 if __name__ == "__main__":
     run_pipeline()
